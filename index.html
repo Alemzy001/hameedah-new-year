@@ -1,1 +1,188 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hameedah ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #050b1c, #101b38, #070d20);
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 25px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #e8ca85;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+.content {
+  position: relative;
+  max-width: 450px;
+  width: 100%;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  font-size: 48px;
+  margin-bottom: 25px;
+}
+
+.small {
+  color: #d8bb7b;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #f0d79c;
+  font-size: 43px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #d3d8e5;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+button {
+  background: linear-gradient(135deg, #d9bd7c, #f4dfa9);
+  color: #10172b;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#message {
+  display: none;
+  margin-top: 30px;
+  line-height: 1.9;
+  color: #f2e6c9;
+  font-size: 16px;
+  animation: appear 1.5s ease;
+}
+
+.footer {
+  color: #9ba8c0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="content">
+
+  <div class="heart">♡</div>
+
+  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>Hameedah ❤️</h1>
+
+  <p class="subtitle">
+    Before the year begins, there's something
+    I want you to know...
+    <br><br>
+    This little corner of the internet
+    was made specially for you.
+  </p>
+
+  <button onclick="reveal()">OPEN YOUR SURPRISE ✨</button>
+
+  <div id="message">
+    <h2 style="color:#f0d79c; margin-bottom:15px;">
+      Happy New Year, bby mhii ❤️
+    </h2>
+
+    Welcome to 2027, Aridunu mhi.
+
+    <br><br>
+
+    May this year bring you beautiful moments,
+    genuine happiness, endless reasons to smile
+    and opportunities that make you proud.
+
+    <br><br>
+
+    I hope the coming chapters of your life
+    are filled with beautiful things.
+
+    <br><br>
+
+    <strong>Here's to a beautiful 2027. ❤️</strong>
+  </div>
+
+  <div class="footer">MADE WITH LOVE · 2027</div>
+
+</div>
+
+<script>
+function reveal() {
+  document.getElementById("message").style.display = "block";
+  document.querySelector("button").style.display = "none";
+}
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.innerHTML = "✦";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (Math.random() * 10 + 5) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
+}
+</script>
+
+</body>
+</html>
+
