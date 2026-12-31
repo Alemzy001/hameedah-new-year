@@ -83,6 +83,49 @@ canvas{
  position:fixed;inset:0;pointer-events:none;
  z-index:10;
 }
+ 
+.letter-envelope {
+  background: linear-gradient(145deg,#f7e9cb,#e8d2a7);
+  color: #49351f;
+  border-radius: 18px;
+  padding: 25px 20px;
+  box-shadow: 0 12px 35px #0005;
+  margin-top: 25px;
+}
+
+.letter-envelope h3 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 32px;
+  color: #76502c;
+  margin-bottom: 15px;
+}
+
+.letter-content {
+  display: none;
+  text-align: left;
+  background: #fff9ed;
+  color: #49351f;
+  padding: 25px 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  line-height: 1.9;
+  animation: fade 1.5s ease;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 18px;
+}
+
+.letter-content h3 {
+  text-align: center;
+}
+
+.letter-signature {
+  text-align: right;
+  font-family: 'Great Vibes',cursive;
+  font-size: 30px;
+  color: #9a633e;
+  margin-top: 25px;
+}
+
 </style>
 </head>
 <body>
@@ -119,25 +162,85 @@ canvas{
  <div class="divider">✦ ─────── ✦</div>
 </section>
 
+
 <section>
- <div class="eyebrow">A MESSAGE FROM ME</div>
- <h2>Something I want you to read...</h2>
- <div class="card">
-  <div class="heart">💌</div>
-  <p>
-   Aridunu mhi... ❤️<br><br>
-   There's something I have personally written
-   for you. Take your time with it.
+ <div class="eyebrow">SEALED WITH LOVE ❤️</div>
+ <h2>A little letter for you...</h2>
+
+ <div class="letter-envelope">
+  <div style="font-size:45px">💌</div>
+  <h3>To my Hameedah</h3>
+  <p style="color:#76502c">
+   A few words from someone who appreciates you dearly.
   </p>
-  <button class="btn" onclick="showLetter()">READ MY LETTER</button>
-  <div id="letter" style="display:none;margin-top:25px">
-   <p style="color:#e9ca88">MY PERSONAL LETTER</p>
-   <p style="margin-top:15px">
-    [YOUR PERSONAL LETTER WILL GO HERE]
+
+  <button class="btn" onclick="showLetter()">
+   OPEN MY LETTER ❤️
+  </button>
+
+  <div class="letter-content" id="letter">
+
+   <h3>Hiiii, bbyyy! 🤗🫠</h3>
+
+   Ohhh, where do I even begin? 🥹❤️
+
+   <br><br>
+
+   I have so much to say, but I just want to use this beautiful opportunity to express how much you mean to me and how grateful I am to have you in my life.
+
+   <br><br>
+
+   I'm genuinely glad our paths crossed last year. Looking back at all the memories we've created, the love we've shared, the little things we've taught each other, our endless back-to-back gists, the laughter and all those beautiful moments... I honestly appreciate every bit of it. 🥹💗
+
+   <br><br>
+
+   Thank you for the love, the memories, the conversations and for being YOU. I don't take any of it for granted.
+
+   <br><br>
+
+   <strong>I love you soo much, bbyyy! ❤️🫂</strong>
+
+   <br><br>
+
+   As we step into this beautiful new year, I wish you nothing but happiness, peace, success, beautiful opportunities and countless reasons to smile. May 2027 be incredibly kind to you, my love. ✨
+
+   <br><br>
+
+   And of course...
+
+   <br><br>
+
+   To my <strong>Aridunu mhii</strong> 🥹❤️,
+   my one and only, my favourite foodieee 😂🍔,
+   and my special person...
+
+   <br><br>
+
+   Here's to more memories, more laughter,
+   more gist and many more beautiful moments ahead of us!
+
+   <br><br>
+
+   <strong>Oh, Hameedah! 🥹❤️</strong>
+
+   <br><br>
+
+   Never forget that you are appreciated,
+   cherished and deeply loved.
+
+   <div class="letter-signature">
+    With so much love,<br>
+    YOUR ALEMZY ❤️
+   </div>
+
+   <p style="text-align:center;margin-top:25px">
+    Happy New Year, my love! 🥂✨
    </p>
+
   </div>
  </div>
 </section>
+
 
 <section>
  <div class="eyebrow">A FEW LITTLE SURPRISES</div>
@@ -222,7 +325,10 @@ function openSite(){
 }
 
 function showLetter(){
- document.getElementById("letter").style.display="block";
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+
+  document.querySelector(".letter-envelope .btn").style.display = "none";
 }
 
 function reveal(n){
