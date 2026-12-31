@@ -5,184 +5,262 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Hameedah ❤️</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080e20;color:#fff;
+ font-family:Georgia,serif;
+ text-align:center;overflow-x:hidden;
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(145deg, #050b1c, #101b38, #070d20);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
-  padding: 25px;
+button{cursor:pointer;border:0}
+.gold{color:#e9ca88}
+section{padding:65px 22px;max-width:600px;margin:auto}
+#intro{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ padding:30px 20px;
+ background:radial-gradient(ellipse at center,#243254,#080e20 75%);
 }
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+#intro h1{font-size:48px;color:#f0d79c;margin:20px 0}
+#intro p{line-height:1.9;color:#d4d9e5}
+.eyebrow{letter-spacing:4px;font-size:11px;color:#d6b978}
+.btn{
+ background:linear-gradient(120deg,#d2ae6d,#f5dfaa);
+ color:#10172a;padding:15px 25px;
+ border-radius:30px;margin-top:25px;
+ font-weight:bold;letter-spacing:1px;
 }
-
-.star {
-  position: absolute;
-  color: #e8ca85;
-  animation: twinkle 3s infinite alternate;
+#main{display:none;animation:fade 1.5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h2{font-size:30px;color:#f0d79c;margin-bottom:20px}
+p{line-height:1.9;color:#d5dbea}
+.card{
+ background:#111d38;border:1px solid #35415b;
+ padding:27px;border-radius:18px;margin-top:22px;
+ box-shadow:0 10px 40px #0004;
 }
-
-@keyframes twinkle {
-  from { opacity: .2; }
-  to { opacity: 1; }
+.heart{font-size:48px;color:#e9ca88;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.divider{color:#c9a967;margin:35px 0}
+.note{
+ background:#192746;border:1px solid #53617b;
+ border-radius:13px;padding:18px;margin:12px 0;
 }
-
-.content {
-  position: relative;
-  max-width: 450px;
-  width: 100%;
-  animation: appear 2s ease;
+.note button{
+ background:none;color:#f0d79c;font-family:Georgia;
+ font-size:16px;width:100%;text-align:center;
 }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+.answer{display:none;margin-top:15px;color:#e5d6b5;line-height:1.8}
+.photo{
+ border:1px dashed #9c895f;border-radius:15px;
+ padding:40px 15px;margin-top:15px;color:#d9c48e;
+ background:#111d38;
 }
-
-.heart {
-  font-size: 48px;
-  margin-bottom: 25px;
+#final{
+ background:linear-gradient(#111d38,#080e20);
+ border-radius:20px;padding:35px 20px;
 }
-
-.small {
-  color: #d8bb7b;
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 25px;
+footer{padding:35px;color:#aeb9ce;font-size:12px}
+.float{
+ position:fixed;bottom:-30px;color:#e9c77e;
+ pointer-events:none;animation:rise 7s linear forwards;
+ z-index:5;
 }
-
-h1 {
-  color: #f0d79c;
-  font-size: 43px;
-  margin-bottom: 15px;
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(35deg);opacity:0}
 }
-
-.subtitle {
-  color: #d3d8e5;
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 35px;
-}
-
-button {
-  background: linear-gradient(135deg, #d9bd7c, #f4dfa9);
-  color: #10172b;
-  border: none;
-  padding: 16px 28px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  letter-spacing: 1px;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-#message {
-  display: none;
-  margin-top: 30px;
-  line-height: 1.9;
-  color: #f2e6c9;
-  font-size: 16px;
-  animation: appear 1.5s ease;
-}
-
-.footer {
-  color: #9ba8c0;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 35px;
+canvas{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:10;
 }
 </style>
 </head>
-
 <body>
 
-<div class="stars" id="stars"></div>
+<canvas id="fireworks"></canvas>
 
-<div class="content">
+<div id="intro">
+ <div class="heart">♡</div>
+ <div class="eyebrow">A SPECIAL NEW YEAR SURPRISE</div>
+ <h1>Hameedah</h1>
+ <p>
+  I have something special waiting for you.<br>
+  But first, you have to enter...
+ </p>
+ <button class="btn" onclick="openSite()">OPEN YOUR SURPRISE ✨</button>
+ <p style="margin-top:35px;font-size:12px">31.12.2026 · MADE SPECIALLY FOR YOU</p>
+</div>
 
-  <div class="heart">♡</div>
+<div id="main">
 
-  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+<section>
+ <div class="eyebrow">WELCOME TO A NEW CHAPTER</div>
+ <div class="heart">♡</div>
+ <h2>Happy New Year,<br>bby mhii ❤️</h2>
+ <p>
+  Welcome to 2027, Hameedah.<br>
+  This little website is not just a greeting.
+  It's a collection of little surprises,
+  made specially for you.
+ </p>
+ <div class="divider">✦ ─────── ✦</div>
+</section>
 
-  <h1>Hameedah ❤️</h1>
-
-  <p class="subtitle">
-    Before the year begins, there's something
-    I want you to know...
-    <br><br>
-    This little corner of the internet
-    was made specially for you.
+<section>
+ <div class="eyebrow">A MESSAGE FROM ME</div>
+ <h2>Something I want you to read...</h2>
+ <div class="card">
+  <div class="heart">💌</div>
+  <p>
+   Aridunu mhi... ❤️<br><br>
+   There's something I have personally written
+   for you. Take your time with it.
   </p>
-
-  <button onclick="reveal()">OPEN YOUR SURPRISE ✨</button>
-
-  <div id="message">
-    <h2 style="color:#f0d79c; margin-bottom:15px;">
-      Happy New Year, bby mhii ❤️
-    </h2>
-
-    Welcome to 2027, Aridunu mhi.
-
-    <br><br>
-
-    May this year bring you beautiful moments,
-    genuine happiness, endless reasons to smile
-    and opportunities that make you proud.
-
-    <br><br>
-
-    I hope the coming chapters of your life
-    are filled with beautiful things.
-
-    <br><br>
-
-    <strong>Here's to a beautiful 2027. ❤️</strong>
+  <button class="btn" onclick="showLetter()">READ MY LETTER</button>
+  <div id="letter" style="display:none;margin-top:25px">
+   <p style="color:#e9ca88">MY PERSONAL LETTER</p>
+   <p style="margin-top:15px">
+    [YOUR PERSONAL LETTER WILL GO HERE]
+   </p>
   </div>
+ </div>
+</section>
 
-  <div class="footer">MADE WITH LOVE · 2027</div>
+<section>
+ <div class="eyebrow">A FEW LITTLE SURPRISES</div>
+ <h2>Open when you want to smile ✨</h2>
+ <p>There are some little messages waiting for you.</p>
 
+ <div class="note">
+  <button onclick="reveal(0)">♡ A little reminder</button>
+  <div class="answer" id="a0">
+   You deserve beautiful moments, happiness
+   and reasons to smile throughout this year. ❤️
+  </div>
+ </div>
+
+ <div class="note">
+  <button onclick="reveal(1)">♡ A wish for you</button>
+  <div class="answer" id="a1">
+   May your dreams find their way to reality.
+   May every new chapter bring something wonderful.
+  </div>
+ </div>
+
+ <div class="note">
+  <button onclick="reveal(2)">♡ One more secret</button>
+  <div class="answer" id="a2">
+   Aridunu mhi... never forget that this little
+   surprise was made especially for you. ❤️
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="eyebrow">LITTLE MOMENTS</div>
+ <h2>A place for our memories 📸</h2>
+ <p>
+  Some moments deserve to be kept forever.
+  This space is waiting for our special pictures.
+ </p>
+ <div class="photo">
+  <div style="font-size:40px">📷</div>
+  <p>Our little memory collection</p>
+  <p style="font-size:12px;margin-top:10px">
+   OUR PHOTOS WILL BE ADDED HERE
+  </p>
+ </div>
+</section>
+
+<section id="final">
+ <div class="heart">❤️</div>
+ <div class="eyebrow">ONE LAST THING...</div>
+ <h2>Here's to 2027!</h2>
+ <p>
+  A fresh beginning, new opportunities,
+  beautiful memories and countless reasons
+  to be happy.
+  <br><br>
+  May this year be kind to you, Hameedah.
+  <br><br>
+  <strong class="gold">Happy New Year, Aridunu mhi. ❤️</strong>
+ </p>
+ <button class="btn" onclick="celebrate()">
+  MAKE A WISH ✨
+ </button>
+ <p id="wish" style="display:none;margin-top:25px">
+  May your beautiful wishes find their way to you. ❤️
+ </p>
+</section>
+
+<footer>
+ MADE WITH LOVE · ESPECIALLY FOR HAMEEDAH
+ <br><br>
+ 2027 ✨
+</footer>
 </div>
 
 <script>
-function reveal() {
-  document.getElementById("message").style.display = "block";
-  document.querySelector("button").style.display = "none";
+function openSite(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("main").style.display="block";
+ window.scrollTo(0,0);
+ hearts();
 }
 
-const stars = document.getElementById("stars");
+function showLetter(){
+ document.getElementById("letter").style.display="block";
+}
 
-for (let i = 0; i < 45; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.innerHTML = "✦";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.fontSize = (Math.random() * 10 + 5) + "px";
-  star.style.animationDelay = Math.random() * 3 + "s";
-  stars.appendChild(star);
+function reveal(n){
+ const el=document.getElementById("a"+n);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function hearts(){
+ setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="float";
+  h.textContent=["♡","✦","♥"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ },900);
+}
+
+function celebrate(){
+ document.getElementById("wish").style.display="block";
+ const c=document.getElementById("fireworks");
+ const ctx=c.getContext("2d");
+ c.width=innerWidth;
+ c.height=innerHeight;
+ const particles=[];
+ for(let i=0;i<130;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=2+Math.random()*6;
+  particles.push({
+   x:c.width/2,y:c.height/2,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:70+Math.random()*30
+  });
+ }
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  particles.forEach(p=>{
+   if(p.life<=0)return;
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
+   ctx.fillStyle="#f0d79c";
+   ctx.globalAlpha=p.life/100;
+   ctx.fillRect(p.x,p.y,3,3);
+  });
+  ctx.globalAlpha=1;
+  if(particles.some(p=>p.life>0))requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,c.width,c.height);
+ }
+ draw();
 }
 </script>
-
 </body>
 </html>
-
